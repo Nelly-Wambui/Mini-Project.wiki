@@ -1,12 +1,12 @@
-## Step 1: Downloading SRA data
+# Step 1: Downloading SRA data
 
 First, we downloaded the accession list of SRA files from SRA database url provided under additional information in the paper. The file was saved in Raw-Data directory as SraAccList.txt
 
-### Setup
+## Setup
 
 `conda install -c bioconda/label/cf201901 sra-tools`
 
-### Bash Script called Download-Sra.sh
+## Bash Script called Download-Sra.sh
 
 ```
 #Loops through each file
@@ -17,7 +17,7 @@ prefetch $file
 done
 ```
 
-#### Output
+### Output
 
 ```
 └── public
@@ -36,7 +36,7 @@ done
 
 ```
 
-## Step 2: Extracting .sra files
+# Step 2: Extracting .sra files
 
 We extracted individual .sra file into fastq files using a script named extract-sra.sh
 
@@ -49,7 +49,7 @@ fasterq-dump ~/ncbi/public/sra/$file.sra --split-files  --outdir ~/ncbi/miniproj
 done
 ```
 
-### Output
+## Output
 
 ```
 ├── miniproject-fastq
@@ -79,9 +79,9 @@ done
 
 ```
 
-## Step 3: Quality Control of fastq paired end reads
+# Step 3: Quality Control of fastq paired end reads
 
-### Setup
+## Setup
 
 We downloaded FastP using the following command
 
@@ -89,7 +89,7 @@ We downloaded FastP using the following command
 conda install -c bioconda/label/cf201901 fastp
 ```
 
-### Bash script named fastp.sh for removing adapters,poly-N sequences and filter off low quality reads
+## Bash script named fastp.sh for removing adapters,poly-N sequences and filter off low quality reads
 
 ```
 #Loops through each file
@@ -150,9 +150,9 @@ done
    └── outSRR12245799.sra_2.fastq
 ```
 
-## Step 4: Mapping fastq reads to tomato genome using script named map-sequences.sh
+# Step 4: Mapping fastq reads to tomato genome using script named map-sequences.sh
 
-### Setup
+## Setup
 
 We downloaded Bowtie2 v2
 
@@ -160,25 +160,25 @@ We downloaded Bowtie2 v2
 conda install -c bioconda bowtie2
 ```
 
-### Downloading index genome = tomato genome (GenBank RefSeq accession number GCA_000188115.3)
+## Downloading index genome = tomato genome (GenBank RefSeq accession number GCA_000188115.3)
 
 ```
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/188/115/GCF_000188115.4_SL3.0/GCF_000188115.4_SL3.0_genomic.fna.gz
 ```
 
-### Unzipping the genome file
+## Unzipping the genome file
 
 ```
 gunzip GCF_000188115.4_SL3.0_genomic.fna.gz
 ```
 
-### Building the bowtie index for storing the genome
+## Building the bowtie index for storing the genome
 
 ```
 bowtie2-build GCF_000188115.4_SL3.0_genomic.fna tomato_t15
 ```
 
-### Bash script for alignment/mapping of the high-quality reads to the tomato genome named map-sequences.sh
+## Bash script for alignment/mapping of the high-quality reads to the tomato genome named map-sequences.sh
 
 ```
 #Loops through each file
@@ -206,9 +206,9 @@ done
 └── outSRR12245799.sam
 ```
 
-## Step 5: Assembling unmapped reads into contigs de novo
+# Step 5: Assembling unmapped reads into contigs de novo
 
-### Setup
+## Setup
 
 We downloaded Megahit using
 
@@ -222,7 +222,7 @@ We then renamed the alignment output by removing the prefix "out" for ease of us
 rename 's/out//g' *
 ```
 
-### Converting sam file to bam file using script named sam-bam.sh
+## Converting sam file to bam file using script named sam-bam.sh
 
 This was done because the sam file was too huge. The bam file is a binary file.
 The script below was ran:
@@ -264,7 +264,7 @@ done
 ├── SRR12245799.sam
 ```
 
-### Extracting the unmapped reads using script named extract-unmappedbam.sh
+## Extracting the unmapped reads using script named extract-unmappedbam.sh
 
 ```
 #Loops through each file
@@ -275,7 +275,7 @@ samtools view -b -f 12 ~/ncbi/mapped-sequences/$file.bam > ~/ncbi/mapped-sequenc
 done
 ```
 
-### Sorting bam files with unmapped reads by read name using script named sort-unmappedbam.sh
+## Sorting bam files with unmapped reads by read name using script named sort-unmappedbam.sh
 
 ```
 #Loops through each file
@@ -313,7 +313,7 @@ done
 ├── SRR12245799.sorted.bam
 ```
 
-### Converting sorted bam files to fastq using script names bam2fq.sh
+## Converting sorted bam files to fastq using script names bam2fq.sh
 
 ```
 #Loops through each file
@@ -340,7 +340,7 @@ done
 └── SRR12245799.fastq
 ```
 
-### Quality control using fastqc and multiqc using script named fastqc-unmappedreads.sh
+## Quality control using fastqc and multiqc using script named fastqc-unmappedreads.sh
 
 ```
 #Loops through each file
@@ -390,7 +390,7 @@ fastqc
 
 ```
 
-### De-novo assembly of unmapped reads using megahit using script named denovo-assembly.sh
+## De-novo assembly of unmapped reads using megahit using script named denovo-assembly.sh
 
 ```
 #Loops through each file
@@ -490,8 +490,9 @@ done
 └── options.json
 ```
 
-## Step 6: Verification using kaiju script named kaiju-virus-dna-identifier.sh
-### Setup
+# Step 6: Verification using kaiju script named kaiju-virus-dna-identifier.sh
+
+## Setup
 ```
 #Assigns data directory to a variable
 path1=~/ncbi/mapped-sequences/unmapped-reads/unmapped-fastq
@@ -546,11 +547,11 @@ done
 └── k141_939.fasta
 ```
 
-## Step 7: Blastn for similarity match and virus identification script named blast-results.sh
+# Step 7: Blastn for similarity match and virus identification script named blast-results.sh
 
 ### Downloading the ToLCV genomes using script named retrieving-Begomovirus-genomes.sh
 
-#### Setup
+### Setup
 
 We downloaded the genomes using the script: retrieving-Begomovirus-genomes.sh
 
@@ -563,10 +564,9 @@ esearch -db nucleotide -query $file | efetch -format fasta > ~/ncbi/Begomovirus-
 done
 ```
 
-### Output
+#### Output
 
 ```
-.
 ├── Begomovirus-Genomes
    ├── AB100304.fasta
    ├── AB110218.fasta
@@ -630,9 +630,9 @@ done
    └── Z48182.fasta
 
 ```
-### Making Blast Database using downloaded ToLCV genomes
+## Making Blast Database using downloaded ToLCV genomes
 
-#### Setup
+### Setup
 
 We put all genome files in one file called All_BG_Genomes.fasta
 
@@ -645,14 +645,14 @@ cat $file >> All_BG_Genomes.fasta
 done
 ```
 
-#### Making Database 
+### Making Database 
 
-##### Setup
+#### Setup
 ```
 makeblastdb -in All_BG_Genomes.fasta -out BGdb.out dbtype 'nucl'
 ```
 
-#### Output
+##### Output
 ```
 ├── BGdb.ndb
 ├── BGdb.nhr
@@ -663,7 +663,7 @@ makeblastdb -in All_BG_Genomes.fasta -out BGdb.out dbtype 'nucl'
 ├── BGdb.nto
 ```
 
-### Blastn for each sequence using the blast-results.sh script
+## Blastn for each sequence using the blast-results.sh script
 ```
 #Assign data directory to a variable
 path1=~/ncbi/mapped-sequences/unmapped-reads/unmapped-fastq/kaiju
@@ -714,9 +714,9 @@ k141_1265
 ```
 
 
-## Step 8: Extraction of specific identified begomovirus contigs using the extract-virus-contigs.sh script
+# Step 8: Extraction of specific identified begomovirus contigs using the extract-virus-contigs.sh script
 
-### Setup
+## Setup
 ```
 path1=~/ncbi/mapped-sequences/unmapped-reads/unmapped-fastq/kaiju/virus-dna
 for file in $(cat ../Raw-Data/SraAccList.txt)
@@ -740,11 +740,11 @@ done
 └── SRR12245799.fasta
 ```
 
-## Step 9: Protein prediction of ORFs using ORF Finder 
+# Step 9: Protein prediction of ORFs using ORF Finder 
 
 [Link for ORF finder](http://www.ncbi.nlm.nih.gov/projects/gorf)
 
-### Output
+## Output
 ```
 ├── SRR12245789.fa
 ├── SRR12245790.fa
@@ -759,7 +759,7 @@ done
 └── SRR12245799.fa
 ```
 
-### ORF results of SRR12245790.fa
+## ORF results of SRR12245790.fa
 ```
 >lcl|ORF5
 MPPPKRFQINSKNYFLTYPKCSLNKEEALSQLLNTDTPTNKKFIKICREL
