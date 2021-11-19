@@ -1,4 +1,4 @@
-Welcome to our Mini-project
+Welcome to our Mini-project Wiki
 
 # About
 
