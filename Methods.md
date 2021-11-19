@@ -35,9 +35,10 @@ done
        └── SRR12245799.sra
 
 ```
+
 ## Step 2: Extracting .sra files
 
-We extracted individual .sra file into fastq using a script named extract-sra.sh
+We extracted individual .sra file into fastq files using a script named extract-sra.sh
 
 ```
 #Loops through a list of the sequence reads accession number
@@ -489,10 +490,8 @@ done
 └── options.json
 ```
 
-## Step 6: Verification of reads representing ssDNA sequences using kaiju virus database with a kaiju script named kaiju-virus-dna-identifier.sh
-
+## Step 6: Verification using kaiju script named kaiju-virus-dna-identifier.sh
 ### Setup
-
 ```
 #Assigns data directory to a variable
 path1=~/ncbi/mapped-sequences/unmapped-reads/unmapped-fastq
@@ -518,9 +517,38 @@ echo $file' complete'
 done
 ```
 
-## Step 7: Blastn for similarity match and virus identification 
+### Output of one of the samples: SRR12245790-contigs
+```
+├── k141_1100.fasta
+├── k141_1149.fasta
+├── k141_1257.fasta
+├── k141_1265.fasta
+├── k141_159.fasta
+├── k141_176.fasta
+├── k141_180.fasta
+├── k141_186.fasta
+├── k141_205.fasta
+├── k141_236.fasta
+├── k141_29.fasta
+├── k141_2.fasta
+├── k141_308.fasta
+├── k141_479.fasta
+├── k141_558.fasta
+├── k141_604.fasta
+├── k141_618.fasta
+├── k141_69.fasta
+├── k141_710.fasta
+├── k141_815.fasta
+├── k141_822.fasta
+├── k141_889.fasta
+├── k141_929.fasta
+├── k141_933.fasta
+└── k141_939.fasta
+```
 
-### Downloading the ToLCV genomes script named retrieving-Begomovirus-genomes.sh
+## Step 7: Blastn for similarity match and virus identification script named blast-results.sh
+
+### Downloading the ToLCV genomes using script named retrieving-Begomovirus-genomes.sh
 
 #### Setup
 
@@ -602,49 +630,9 @@ done
    └── Z48182.fasta
 
 ```
-### Extracting specific identified begomovirus contigs
-```
-path1=~/ncbi/mapped-sequences/unmapped-reads/unmapped-fastq/kaiju/virus-dna
-for file in $(cat ../Raw-Data/SraAccList.txt)
-do
-grep -B1 ">" $path1/blast-results/$file-blast-result.txt | head -n 1 > $path1/blast-results/$file-identifiers.txt 
-grep -A1 $(cat $path1/blast-results/$file-identifiers.txt) $path1/$file.fasta > $path1/final-blast-contigs/$file.fasta
-done 
-```
+### Making Blast Database using downloaded ToLCV genomes
 
-
-### Blastn script named blast-results.sh
-
-```
-#Assign data directory to a variable
-path1=~/ncbi/mapped-sequences/unmapped-reads/unmapped-fastq/kaiju
-#Loops through each file
-for file in $(cat ../Raw-Data/SraAccList.txt)
-do
-mkdir $path1/virus-dna/$file-contigs/blast-results
-touch $path1/virus-dna/blast-results/$file-blast-results.txt
-for id in $(cat $path1/$file/identifiers.txt)
-do
-#Performs a blastn search of each sequence and saves results to an output file
-blastn -db BGdb -query $path1/virus-dna/$file-contigs/$id.fasta -out $path1/virus-dna/$file-contigs/blast-results/$id.out -max_target_seqs 1
-echo $id >> $file-blast-result.txt
-grep '>' $path1/virus-dna/$file-contigs/blast-results/$id.out >> $file-blast-result.txt
-done
-echo $file' complete'
-done
-```
-
-
-
-## Step 7: Performing blastn search for each of our samples' contigs sequences
-
-### Setup
-
-We created
-
-## Step 8: Making Blast Database using downloaded ToLCV genomes
-
-### Setup
+#### Setup
 
 We put all genome files in one file called All_BG_Genomes.fasta
 
@@ -657,14 +645,14 @@ cat $file >> All_BG_Genomes.fasta
 done
 ```
 
-### Making Database
+#### Making Database 
 
+##### Setup
 ```
 makeblastdb -in All_BG_Genomes.fasta -out BGdb.out dbtype 'nucl'
 ```
 
-### Output
-
+#### Output
 ```
 ├── BGdb.ndb
 ├── BGdb.nhr
@@ -673,4 +661,113 @@ makeblastdb -in All_BG_Genomes.fasta -out BGdb.out dbtype 'nucl'
 ├── BGdb.nsq
 ├── BGdb.ntf
 ├── BGdb.nto
+```
+
+### Blastn for each sequence using the blast-results.sh script
+```
+#Assign data directory to a variable
+path1=~/ncbi/mapped-sequences/unmapped-reads/unmapped-fastq/kaiju
+#Loops through each file
+for file in $(cat ../Raw-Data/SraAccList.txt)
+do
+mkdir $path1/virus-dna/$file-contigs/blast-results
+touch $path1/virus-dna/blast-results/$file-blast-results.txt
+for id in $(cat $path1/$file/identifiers.txt)
+do
+#Performs a blastn search of each sequence and saves results to an output file
+blastn -db BGdb -query $path1/virus-dna/$file-contigs/$id.fasta -out $path1/virus-dna/$file-contigs/blast-results/$id.out -max_target_seqs 1 
+echo $id >> $path1/virus-dna/blast-results/$file-blast-result.txt
+grep '>' $path1/virus-dna/$file-contigs/blast-results/$id.out >> $file-blast-result.txt
+done
+echo $file' complete'
+done 
+```
+
+### Output of one of the samples
+```
+k141_2
+k141_29
+k141_69
+k141_710
+k141_1100
+k141_815
+k141_159
+k141_822
+k141_479
+k141_176
+k141_180
+k141_186
+k141_1149
+k141_205
+k141_889
+k141_236
+k141_558
+k141_929
+k141_933
+k141_939
+k141_604
+k141_618
+k141_308
+k141_1257
+k141_1265
+>EF194760.1 Tomato leaf curl Arusha virus isolate AFTT23 segment 
+```
+
+
+## Step 8: Extraction of specific identified begomovirus contigs using the extract-virus-contigs.sh script
+
+### Setup
+```
+path1=~/ncbi/mapped-sequences/unmapped-reads/unmapped-fastq/kaiju/virus-dna
+for file in $(cat ../Raw-Data/SraAccList.txt)
+do
+grep -B1 ">" $path1/blast-results/$file-blast-result.txt | head -n 1 > $path1/blast-results/$file-identifiers.txt 
+grep -A1 $(cat $path1/blast-results/$file-identifiers.txt) $path1/$file.fasta > $path1/final-blast-contigs/$file.fasta
+done 
+```
+### Output
+```
+├── SRR12245789.fasta
+├── SRR12245790.fasta
+├── SRR12245791.fasta
+├── SRR12245792.fasta
+├── SRR12245793.fasta
+├── SRR12245794.fasta
+├── SRR12245795.fasta
+├── SRR12245796.fasta
+├── SRR12245797.fasta
+├── SRR12245798.fasta
+└── SRR12245799.fasta
+```
+
+## Step 9: Protein prediction of ORFs using ORF Finder 
+
+[Link for ORF finder](http://www.ncbi.nlm.nih.gov/projects/gorf)
+
+### Output
+```
+├── SRR12245789.fa
+├── SRR12245790.fa
+├── SRR12245791.fa
+├── SRR12245792.fa
+├── SRR12245793.fa
+├── SRR12245794.fa
+├── SRR12245795.fa
+├── SRR12245796.fa
+├── SRR12245797.fa
+├── SRR12245798.fa
+└── SRR12245799.fa
+```
+
+### ORF results of SRR12245790.fa
+```
+>lcl|ORF5
+MPPPKRFQINSKNYFLTYPKCSLNKEEALSQLLNTDTPTNKKFIKICREL
+HEDGEPHLHVLIQFEGKFNCKNNRFFDLVSPTRSTHFHPNIQGAKSSSDV
+KSYIDKDGDTLEWGEFQIDGRSARGGCHNANDACADALNAGSAEAALAII
+REKLPKDFIFQYHNLKCNLERIFTPPFEDYVSPFLSSSFDQVPEELEEWA
+AENVVGAAARPLRPMSIVIEGDSRTGKTMWARSLGPHNYLCGHLDLSPKV
+YSNNAWYNVIDDVDPHYLKHFKEFMGAQRDWQSNTKYGKPIQIKGGIPTI
+FLCNSGPTSSYKEYLDEEKNAQLKAWAIKNAVFFTIQQPLYSSSHQDTTQ
+SSQAEAPAEEENRP
 ```
