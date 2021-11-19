@@ -14,3 +14,5 @@ As part of the bioinformatics internship, we undertook this mini-project to repr
 
 1. Dr. Caleb Kibet
 2. Ruth Nanjala
+3. Eric Kariuki
+4. Pauline Karega
