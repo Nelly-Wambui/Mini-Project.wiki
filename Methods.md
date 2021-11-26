@@ -773,9 +773,10 @@ SSQAEAPAEEENRP
 ```
 # Step 9: Primer Design and Validation
 
-* Multiple sequence alignment of the 11 genomes 
+* Multiple sequence alignment of the 11 genomes using ClustalW multiple sequence alignment program
 * Generation of consensus sequence
 * Query consensus into NCBI-PRIMER BLAST Tool
+
 ## Output
 ```
 Forward primer	CTTGCCGGTACGACTATCCC
