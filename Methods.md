@@ -777,9 +777,11 @@ SSQAEAPAEEENRP
 * Generation of consensus sequence
 * Query consensus into NCBI-PRIMER BLAST Tool
 
-# Step 10: Sequence Alignment, Distance Matrix and Evidence of Recombination
+# Step 10: Sequence Alignment, Distance Matrix, and Evidence of Recombination
 
-# Step 11: Pylogeny, Genetic Diversity and Population Genetic Diversity
+* [Pairwise identities using SDT](https://github.com/Nelly-Wambui/Mini-Project/blob/main/Phylogenetic%20tree%20Metagenomics.PNG)
+
+# Step 11: Phylogeny, Genetic Diversity and Population Genetic Diversity
 
 * [Phylogenetic Tree](https://github.com/Nelly-Wambui/Mini-Project/blob/main/Phylogenetic%20tree%20Metagenomics.PNG)
 * [Estimation of population structure parameters using DNAsp](https://github.com/Nelly-Wambui/Mini-Project/blob/main/DNAsp.out)
