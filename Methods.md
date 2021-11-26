@@ -781,5 +781,5 @@ SSQAEAPAEEENRP
 
 # Step 11: Pylogeny, Genetic Diversity and Population Genetic Diversity
 
-* [Phylogenetic Tree](
+* [Phylogenetic Tree](https://github.com/Nelly-Wambui/Mini-Project/blob/main/Phylogenetic%20tree%20Metagenomics.PNG)
 * [Estimation of population structure parameters using DNAsp](https://github.com/Nelly-Wambui/Mini-Project/blob/main/DNAsp.out)
