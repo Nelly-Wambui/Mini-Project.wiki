@@ -791,3 +791,5 @@ Reverse primer	CCGTGAACAGACTCCGGAAA
 
 * [Phylogenetic Tree](https://github.com/Nelly-Wambui/Mini-Project/blob/main/Phylogenetic%20tree%20Metagenomics.PNG)
 * [Estimation of population structure parameters using DNAsp](https://github.com/Nelly-Wambui/Mini-Project/blob/main/DNAsp.out)
+### Author's phylogeny tree
+[Phylogenetic tree](https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs12985-020-01466-z/MediaObjects/12985_2020_1466_Fig2_HTML.png?as=webp)
