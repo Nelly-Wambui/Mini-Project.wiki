@@ -784,7 +784,7 @@ Reverse primer	CCGTGAACAGACTCCGGAAA
 ```
 # Step 10: Sequence Alignment, Distance Matrix, and Evidence of Recombination
 
-* [Pairwise identities using SDT](https://github.com/Nelly-Wambui/Mini-Project/blob/main/Phylogenetic%20tree%20Metagenomics.PNG)
+* [Pairwise identities with pairwise deletion of gaps using SDT](https://github.com/Nelly-Wambui/Mini-Project/blob/main/Phylogenetic%20tree%20Metagenomics.PNG)
 * Scan for recombination is still running
 
 # Step 11: Phylogeny, Genetic Diversity and Population Genetic Diversity
