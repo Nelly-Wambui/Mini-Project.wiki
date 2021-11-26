@@ -776,7 +776,11 @@ SSQAEAPAEEENRP
 * Multiple sequence alignment of the 11 genomes 
 * Generation of consensus sequence
 * Query consensus into NCBI-PRIMER BLAST Tool
-
+## output
+```
+Forward primer	CTTGCCGGTACGACTATCCC
+Reverse primer	CCGTGAACAGACTCCGGAAA
+```
 # Step 10: Sequence Alignment, Distance Matrix, and Evidence of Recombination
 
 * [Pairwise identities using SDT](https://github.com/Nelly-Wambui/Mini-Project/blob/main/Phylogenetic%20tree%20Metagenomics.PNG)
