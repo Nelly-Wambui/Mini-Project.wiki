@@ -776,7 +776,7 @@ SSQAEAPAEEENRP
 * Multiple sequence alignment of the 11 genomes 
 * Generation of consensus sequence
 * Query consensus into NCBI-PRIMER BLAST Tool
-## output
+## Output
 ```
 Forward primer	CTTGCCGGTACGACTATCCC
 Reverse primer	CCGTGAACAGACTCCGGAAA
