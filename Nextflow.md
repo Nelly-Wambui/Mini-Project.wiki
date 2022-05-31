@@ -1,3 +1,4 @@
+<pre>
 #!usr/bin/env nextflow
 params.out_dir = ("./")
 params.data = "./AccList.txt"
@@ -75,3 +76,4 @@ process buildIndex{
     bowtie2-build ${unzip} tomato_t15
     """
 }
+</pre>
